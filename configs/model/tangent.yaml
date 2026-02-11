@@ -1,0 +1,14 @@
+# Tangent Space Predictor: predicts tangent vector, then uses exponential map
+name: tangent
+type: TangentSpacePredictor
+
+# Architecture
+architecture:
+  hidden_dims: [256, 256, 256]
+  activation: relu
+  dropout: 0.0
+  batch_norm: false
+  use_residual: true  # Use residual connections for better gradient flow
+
+# The model outputs tangent_dim, then uses expmap
+output_type: tangent

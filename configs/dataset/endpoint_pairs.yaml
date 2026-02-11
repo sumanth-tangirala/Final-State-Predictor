@@ -1,0 +1,24 @@
+# Trajectory endpoint pairs dataset configuration
+name: endpoint_pairs
+
+# Data loading
+# Shuffled indices are loaded from train_test_splits/ directory
+# Falls back to root directory for older dataset formats
+shuffled_indices_file: shuffled_indices.txt
+
+# Train/val split (for training script)
+# - Train: First N trajectories from shuffled_indices.txt (beginning)
+# - Val: Last V trajectories from shuffled_indices.txt (end)
+num_train_trajectories: 1000
+num_val_trajectories: 500
+
+# Test set is loaded separately from final_states.txt in evaluate_model.py
+# No num_test_trajectories needed here
+
+# Split mode
+split_mode: different_trajectories  # or 'same_trajectory'
+# - different_trajectories: train from beginning, val from end
+# - same_trajectory: pairs from same traj can be in train and val (not implemented)
+
+# Data preprocessing
+project_to_manifold: true  # Apply manifold projection when loading

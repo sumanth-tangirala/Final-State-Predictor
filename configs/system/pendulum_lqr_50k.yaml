@@ -1,0 +1,33 @@
+# Pendulum system configuration (50k dataset variant)
+name: pendulum
+dataset_name: pendulum_lqr_50k
+
+# State space
+state_dim: 2  # [theta, theta_dot]
+state_order: [theta, theta_dot]
+
+# Manifold structure
+manifolds:
+  - type: FlatTorus
+    dims: 1  # theta
+  - type: Euclidean
+    dims: 1  # theta_dot
+
+# Success/failure criteria
+success:
+  type: euclidean_norm
+  threshold: 0.075  # From dataset: sqrt(theta^2 + theta_dot^2) < 0.075
+  goal_state: [0.0, 0.0]  # theta=0, theta_dot=0
+
+failure:
+  enabled: false  # No explicit failure criterion
+
+# Data statistics for normalization (computed from training data)
+# These will be updated after loading the dataset
+normalization:
+  theta_dot:
+    mean: 0.0
+    std: 1.0
+
+training:
+  num_epochs: 2000

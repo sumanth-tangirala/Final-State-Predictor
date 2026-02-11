@@ -1,0 +1,47 @@
+# Main configuration file
+defaults:
+  - system: ???  # Required: specify system=pendulum, system=quadrotor2d, etc.
+  - model: ???   # Required: specify model=direct or model=tangent
+  - dataset: endpoint_pairs
+  - _self_
+
+# Experiment settings
+experiment:
+  name: ${system.name}_${model.name}
+  seed: 42
+  device: cuda
+
+# Training settings
+training:
+  num_epochs: 100
+  batch_size: 256
+  learning_rate: 1e-3
+  weight_decay: 1e-4
+  grad_clip: 1.0
+
+  # Evaluation during training
+  eval_every: 1  # epochs
+  save_every: 10  # epochs
+
+  # Early stopping (0 = disabled)
+  early_stopping_patience: 50  # Stop if no improvement for N evaluations
+
+# Paths
+paths:
+  data_dir: /common/users/shared/pracsys/genMoPlan/data_trajectories
+  # Experiment outputs go to shared directory organized by system
+  experiment_base: /common/users/shared/pracsys/genMoPlan/nongen_final_state_pred_experiments
+  output_dir: ${paths.experiment_base}/${system.name}/${now:%Y%m%d_%H%M%S}_${model.name}_epochs${training.num_epochs}_bs${training.batch_size}
+  checkpoint_dir: ${paths.output_dir}/checkpoints
+
+# Hydra settings
+hydra:
+  run:
+    # Output directory: /experiment_base/system_name/YYYYMMDD_HHMMSS_model_name_epochsN_bsM
+    dir: ${paths.output_dir}
+  job:
+    chdir: true
+  sweep:
+    # For multirun, organize by system and sweep parameters
+    dir: ${paths.experiment_base}/${system.name}
+    subdir: ${now:%Y%m%d_%H%M%S}_${model.name}_sweep

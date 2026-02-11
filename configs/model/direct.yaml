@@ -1,0 +1,14 @@
+# Direct State Predictor: predicts state directly, then projects to manifold
+name: direct
+type: DirectStatePredictor
+
+# Architecture
+architecture:
+  hidden_dims: [256, 256, 256]
+  activation: relu
+  dropout: 0.0
+  batch_norm: false
+  use_residual: true  # Use residual connections for better gradient flow
+
+# The model outputs raw state_dim, then projects to manifold
+output_type: state

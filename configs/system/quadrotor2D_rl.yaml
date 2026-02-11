@@ -1,0 +1,45 @@
+# Quadrotor 2D RL system configuration
+name: quadrotor2d
+dataset_name: quadrotor2D_rl
+
+# State space
+state_dim: 6  # [x, z, theta, x_dot, z_dot, theta_dot]
+state_order: [x, z, theta, x_dot, z_dot, theta_dot]
+
+# Manifold structure
+manifolds:
+  - type: Euclidean
+    dims: 2  # x, z positions
+  - type: FlatTorus
+    dims: 1  # theta angle
+  - type: Euclidean
+    dims: 3  # x_dot, z_dot, theta_dot velocities
+
+# Success/failure criteria
+success:
+  type: euclidean_norm
+  threshold: 0.2  # From dataset description
+  goal_state: [0.0, 1.0, 0.0, 0.0, 0.0, 0.0]  # hover at [0, 1, 0]
+
+failure:
+  enabled: true
+  type: bounds
+  bounds:
+    x: [-1.0, 1.0]
+    z: [0.1, 1.5]
+    theta: null  # periodic, no bounds
+    x_dot: [-1.0, 1.0]
+    z_dot: [-1.0, 1.0]
+    theta_dot: [-8.0, 8.0]
+
+# Data statistics for normalization (will be computed from training data)
+normalization:
+  positions:  # x, z
+    mean: [0.0, 0.75]
+    std: [0.6, 0.4]
+  velocities:  # x_dot, z_dot, theta_dot
+    mean: [0.0, 0.0, 0.0]
+    std: [0.5, 0.5, 4.0]
+
+training:
+  num_epochs: 2000

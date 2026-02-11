@@ -1,0 +1,41 @@
+# CartPole PyBullet system configuration
+name: cartpole_pybullet
+dataset_name: cartpole_pybullet
+
+# State space - theta is wrapped to ±π
+state_dim: 4  # [x, theta, x_dot, theta_dot]
+state_order: [x, theta, x_dot, theta_dot]
+
+# Manifold structure
+manifolds:
+  - type: Euclidean
+    dims: 1  # x position
+  - type: FlatTorus
+    dims: 1  # theta angle (wrapped)
+  - type: Euclidean
+    dims: 2  # x_dot, theta_dot velocities
+
+# Success/failure criteria
+success:
+  type: euclidean_norm
+  threshold: 0.1
+  goal_state: [0.0, 0.0, 0.0, 0.0]
+
+failure:
+  enabled: true
+  type: bounds
+  bounds:
+    x: [-6.0, 6.0]
+    theta: null  # periodic, no bounds
+    x_dot: [-5.0, 5.0]
+    theta_dot: [-5.0, 5.0]
+
+# Data statistics for normalization (will be computed from training data)
+normalization:
+  euclidean_dims:  # x, x_dot, theta_dot
+    mean: [0.0, 0.0, 0.0]
+    std: [3.0, 2.5, 2.5]
+
+  
+training:
+  num_epochs: 2000

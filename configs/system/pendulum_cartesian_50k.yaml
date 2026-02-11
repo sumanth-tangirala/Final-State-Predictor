@@ -1,0 +1,27 @@
+# Pendulum Cartesian system configuration
+name: pendulum_cartesian
+dataset_name: pendulum_cartesian_50k
+
+# State space - Cartesian representation
+state_dim: 4  # [px, py, vx, vy]
+state_order: [px, py, vx, vy]
+
+# Manifold structure - all Euclidean
+manifolds:
+  - type: Euclidean
+    dims: 4  # px, py, vx, vy
+
+# Success/failure criteria
+success:
+  type: euclidean_norm
+  threshold: 0.05
+  goal_state: [0.0, -1.0, 0.0, 0.0]  # pendulum hanging down at rest
+
+failure:
+  enabled: false
+
+# Data statistics for normalization (will be computed from training data)
+normalization:
+  all_dims:
+    mean: [0.0, 0.0, 0.0, 0.0]
+    std: [1.0, 1.0, 1.0, 1.0]
