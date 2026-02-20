@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(awk:*)",
+      "Bash(done)",
+      "Bash(python3:*)",
+      "Bash(srun --help:*)",
+      "Bash(sinfo:*)",
+      "Bash(conda env list:*)",
+      "Bash(conda info:*)",
+      "Bash(mamba info:*)",
+      "Bash(micromamba env list:*)",
+      "Bash(source:*)",
+      "Bash(conda create:*)",
+      "Bash(conda activate:*)",
+      "Bash(pip install:*)",
+      "Bash(python -c:*)",
+      "Bash(ls:*)",
+      "Bash(pip uninstall:*)",
+      "Bash(PYTHONPATH=/common/users/shared/pracsys/st1122/adaptive_roa/src python:*)",
+      "Bash(PYTHONPATH=/common/users/shared/pracsys/st1122/adaptive_roa/src:$PYTHONPATH python:*)",
+      "Bash(for N in 3000 4000 5000 6000 7000 8000 9000 10000 11000 12000)",
+      "Bash(do:*)",
+      "Bash(tmux new-session -d -s \"q2d_$N\" \"source /common/home/rm1838/miniforge3/etc/profile.d/conda.sh && conda activate final_state_prediction && srun --gres=gpu:1 --mem=32G --cpus-per-task=8 -t 4:00:00 python scripts/train.py system=quadrotor2D_lqr model=direct dataset.num_train_trajectories=$N 2>&1 | tee /common/users/rm1838/nongenerative/Final-State-Predictor/train_q2d_$N.log; exec bash\")",
+      "Bash(echo:*)",
+      "Bash(tmux list-sessions:*)",
+      "Bash(tmux new-session -d -s \"q3d_$N\" \"source /common/home/rm1838/miniforge3/etc/profile.d/conda.sh && conda activate final_state_prediction && srun --gres=gpu:1 --mem=32G --cpus-per-task=8 -t 4:00:00 python scripts/train.py system=quadrotor3D_lqr model=direct dataset.num_train_trajectories=$N 2>&1 | tee /common/users/rm1838/nongenerative/Final-State-Predictor/train_q3d_$N.log; exec bash\")",
+      "Bash(squeue:*)",
+      "Bash(tmux new-session:*)",
+      "Bash(__NEW_LINE_de38222cfb2554a6__ for N in 3000 4000 5000 6000 7000 8000 9000 10000 11000 12000)",
+      "Bash(tmux capture-pane:*)"
+    ]
+  }
+}

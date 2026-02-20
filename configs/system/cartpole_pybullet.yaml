@@ -18,17 +18,17 @@ manifolds:
 # Success/failure criteria
 success:
   type: euclidean_norm
-  threshold: 0.1
+  threshold: 0.2
   goal_state: [0.0, 0.0, 0.0, 0.0]
 
 failure:
   enabled: true
   type: bounds
   bounds:
-    x: [-6.0, 6.0]
+    x: [-5.9, 5.9]
     theta: null  # periodic, no bounds
-    x_dot: [-5.0, 5.0]
-    theta_dot: [-5.0, 5.0]
+    x_dot: [-4.9, 4.9]
+    theta_dot: [-4.9, 4.9]
 
 # Data statistics for normalization (will be computed from training data)
 normalization:

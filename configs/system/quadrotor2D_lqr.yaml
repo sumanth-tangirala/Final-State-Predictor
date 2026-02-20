@@ -1,6 +1,6 @@
 # Quadrotor 2D system configuration
 name: quadrotor2d
-dataset_name: quadrotor2D_lqr
+dataset_name: quadrotor2D_rl
 
 # State space
 state_dim: 6  # [x, z, theta, x_dot, z_dot, theta_dot]
@@ -18,19 +18,19 @@ manifolds:
 # Success/failure criteria
 success:
   type: euclidean_norm
-  threshold: 0.05
+  threshold: 0.3
   goal_state: [0.0, 1.0, 0.0, 0.0, 0.0, 0.0]  # hover at [0, 1, 0]
 
 failure:
   enabled: true
   type: bounds
   bounds:
-    x: [-1.0, 1.0]
-    z: [0.1, 1.5]
+    x: [-0.99, 0.99]
+    z: [0.11, 1.49]
     theta: null  # periodic, no bounds
-    x_dot: [-1.0, 1.0]
-    z_dot: [-1.0, 1.0]
-    theta_dot: [-8.0, 8.0]
+    x_dot: [-0.99, 0.99]
+    z_dot: [-0.99, 0.99]
+    theta_dot: [-7.9, 7.9]
 
 # Data statistics for normalization (will be computed from training data)
 normalization:

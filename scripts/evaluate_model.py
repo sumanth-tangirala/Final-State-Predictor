@@ -122,11 +122,12 @@ def main():
 
     all_y_pred = []
     all_y_true = []
+    all_labels = []
     total_loss = 0.0
 
     with torch.no_grad():
         for batch in tqdm(eval_loader, desc="Evaluating"):
-            x_t_enc, x_t_raw, x_T, _label = batch
+            x_t_enc, x_t_raw, x_T, label = batch
             x_t_enc = x_t_enc.to(device)
             x_t_raw = x_t_raw.to(device)
             x_T = x_T.to(device)
@@ -141,9 +142,11 @@ def main():
 
             all_y_pred.append(y_pred.cpu())
             all_y_true.append(x_T.cpu())
+            all_labels.append(label)
 
     all_y_pred = torch.cat(all_y_pred, dim=0)
     all_y_true = torch.cat(all_y_true, dim=0)
+    all_labels = torch.cat(all_labels, dim=0)
 
     avg_loss = total_loss / len(eval_loader)
     mse_per_component, mae_per_component = system.compute_per_component_errors(
@@ -175,6 +178,40 @@ def main():
     # Log per-component MAE with names
     mae_parts = [f"{name}: {v:.4f}" for name, v in mae_by_component.items()]
     logger.info(f"MAE by component: {' | '.join(mae_parts)}")
+
+    # Test set classification: classify predicted final states vs ground truth labels
+    logger.info("\n" + "="*60)
+    logger.info("TEST SET CLASSIFICATION")
+    logger.info("="*60)
+
+    pred_success = system.is_success(all_y_pred)
+    true_success = all_labels == 1
+
+    tp = (pred_success & true_success).sum().item()
+    tn = (~pred_success & ~true_success).sum().item()
+    fp = (pred_success & ~true_success).sum().item()
+    fn = (~pred_success & true_success).sum().item()
+    total = len(all_labels)
+
+    cls_accuracy = (tp + tn) / total if total > 0 else 0.0
+    cls_precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+    cls_recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+    cls_specificity = tn / (tn + fp) if (tn + fp) > 0 else 0.0
+    cls_f1 = 2 * cls_precision * cls_recall / (cls_precision + cls_recall) if (cls_precision + cls_recall) > 0 else 0.0
+
+    logger.info(f"Accuracy:    {cls_accuracy:.4f}")
+    logger.info(f"Precision:   {cls_precision:.4f}")
+    logger.info(f"Recall:      {cls_recall:.4f}")
+    logger.info(f"Specificity: {cls_specificity:.4f}")
+    logger.info(f"F1 Score:    {cls_f1:.4f}")
+    logger.info(f"Confusion: TP={tp}, TN={tn}, FP={fp}, FN={fn}")
+
+    test_metrics["cls_accuracy"] = cls_accuracy
+    test_metrics["cls_precision"] = cls_precision
+    test_metrics["cls_recall"] = cls_recall
+    test_metrics["cls_specificity"] = cls_specificity
+    test_metrics["cls_f1"] = cls_f1
+    test_metrics["confusion_matrix"] = {"tp": tp, "tn": tn, "fp": fp, "fn": fn}
 
     # Run ROA classification evaluation
     logger.info("\n" + "="*60)
