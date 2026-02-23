@@ -31,7 +31,7 @@ paths:
   data_dir: /common/users/shared/pracsys/genMoPlan/data_trajectories
   # Experiment outputs go to shared directory organized by system
   experiment_base: /common/users/shared/pracsys/genMoPlan/nongen_final_state_pred_experiments
-  output_dir: ${paths.experiment_base}/${system.name}/${now:%Y%m%d_%H%M%S}_${model.name}_epochs${training.num_epochs}_bs${training.batch_size}
+  output_dir: ${paths.experiment_base}/${system.name}/${now:%Y%m%d_%H%M%S}_${model.name}_epochs${training.num_epochs}_bs${training.batch_size}_traj${dataset.num_train_trajectories}
   checkpoint_dir: ${paths.output_dir}/checkpoints
 
 # Hydra settings
